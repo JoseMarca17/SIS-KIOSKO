@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase';
+import { notificarIncidenteTelegram } from './notificaciones.service';
 
 export const listIncidentes = async ({ admin } = {}) => {
   const select = 'id,lote_id,solicitado_por,resuelto_por,motivo,cantidad,observacion,comentario_admin,estado,fecha_solicitud,fecha_resolucion,lotes(codigo_lote,cantidad_actual,fecha_vencimiento,productos(nombre)),solicitante:perfiles!reportes_incidentes_solicitado_por_fkey(nombre_completo),resolutor:perfiles!reportes_incidentes_resuelto_por_fkey(nombre_completo)';
@@ -12,6 +13,7 @@ export const listIncidentes = async ({ admin } = {}) => {
 export const reportarIncidente = async (payload) => {
   const { data, error } = await supabase.rpc('rpc_reportar_incidente', { p_lote_id: Number(payload.lote_id), p_motivo: payload.motivo, p_cantidad: Number(payload.cantidad), p_observacion: payload.observacion });
   if (error) throw error;
+  await notificarIncidenteTelegram(data);
   return data;
 };
 
