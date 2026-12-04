@@ -97,7 +97,7 @@ export default function Modal({ open, onClose, title, description, children, siz
         aria-labelledby={titleId}
         aria-describedby={content.description ? descriptionId : undefined}
         tabIndex={-1}
-        className={`my-auto w-full ${widths[content.size] ?? widths.md} rounded-2xl border border-borderdef bg-surface p-6 text-txtprimary shadow-pop ${closing ? 'animate-modal-out' : 'animate-modal-in'}`}
+        className={`my-auto max-h-[calc(100dvh-2rem)] w-full overflow-y-auto ${widths[content.size] ?? widths.md} rounded-2xl border border-borderdef bg-surface p-4 text-txtprimary shadow-pop sm:p-6 ${closing ? 'animate-modal-out' : 'animate-modal-in'}`}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">

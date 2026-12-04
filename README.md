@@ -51,4 +51,32 @@ Para publicar cambios de la función usando Supabase CLI autenticado:
 supabase functions deploy admin-users --project-ref fnwmfqihefrhmqzcbqde
 ```
 
+## Notificaciones por Telegram
+
+La función `supabase/functions/notificar-telegram/index.ts` envía al administrador un mensaje cuando se registra un incidente. El token del bot y el chat ID se guardan únicamente como secretos de Supabase:
+
+```bash
+supabase secrets set TELEGRAM_BOT_TOKEN=...
+supabase secrets set TELEGRAM_ADMIN_CHAT_ID=...
+supabase functions deploy notificar-telegram --project-ref fnwmfqihefrhmqzcbqde
+```
+
+Para obtenerlos:
+
+1. En Telegram abre `@BotFather`, ejecuta `/newbot` y guarda el token.
+2. Escribe `/start` al bot desde la cuenta del administrador.
+3. Abre `https://api.telegram.org/bot<TOKEN>/getUpdates` y copia `message.chat.id` como `TELEGRAM_ADMIN_CHAT_ID`.
+
+Si Telegram está temporalmente caído, el incidente se conserva en Supabase y la aplicación continúa funcionando; solo se omite la notificación.
+
+## Publicar el frontend en Vercel
+
+El proyecto es un frontend Vite. En Vercel configura:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Install command: `npm ci`
+
+En **Settings → Environment Variables** agrega `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` para `Production`, `Preview` y `Development`. No agregues `TELEGRAM_BOT_TOKEN` en Vercel: pertenece a los secretos de Supabase.
+
 No se modifican las migraciones de Fase 1. Las rutas restantes contienen placeholders que se reemplazarán en las fases siguientes.
